@@ -37,8 +37,6 @@ public class Main {
         } catch (NoSuchElementException ex) {
             System.out.println(ex.getMessage());
         }
-        String r4 = b.or(() -> Optional.of("alt")).get();
-        System.out.println(r1 + "|" + r2 + "|" + r4);
 
         System.out.println("\n== Map / FlatMap / Filter ==");
         String r5 = Optional.of("  java  ").map(String::trim).map(String::toUpperCase).orElse("none");
