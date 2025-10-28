@@ -109,11 +109,6 @@ public class Main {
         String region = env.or(() -> props).or(() -> Optional.of("us-east-1")).get();
         System.out.println(region);
 
-        System.out.println("\n== Eager vs lazy difference ==");
-        String eager = Optional.<String>empty().orElse(sideEffect("eager"));
-        String lazy = Optional.<String>empty().orElseGet(() -> sideEffect("lazy"));
-        System.out.println(eager + "|" + lazy);
-
         System.out.println("\n== Last element example with Optional ==");
         List<String> names = List.of("Ann", "Bea", "Cory");
         String last = Optional.of(names).filter(l -> !l.isEmpty()).map(l -> l.get(l.size() - 1)).orElse("none");
